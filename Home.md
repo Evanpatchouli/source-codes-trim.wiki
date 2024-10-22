@@ -1,1 +1,5 @@
-Welcome to the source-codes-trim wiki!
+# 欢迎访问源码整理器(source-codes-trim) wiki!
+
+源码整理器是一个用于整理源码的工具，可以将源码中的注释、空行等无关内容去除，使源码更加简洁。可用于申请软件著作权、专利等。
+
+该软件完全免费且开源，可以放心使用。
