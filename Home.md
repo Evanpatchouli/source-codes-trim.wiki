@@ -4,17 +4,19 @@
 
 ## 下载与安装
 
-v1.2.1 提供以下 Windows x64 下载包。先解压 ZIP，再运行其中的程序。
+v1.2.2 提供以下 Windows x64 下载包。先解压 ZIP，再运行其中的程序。
 
 | 下载包 | 用法 |
 | --- | --- |
-| [便携版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.1/source-codes-trim_1.2.1_x64_windows_10_portable.zip) | 解压到选定的目录，直接运行 `source-codes-trim.exe`。 |
-| [EXE 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.1/source-codes-trim_1.2.1_x64_windows_10_nsis.zip) | 运行 `source-codes-trim_1.2.1_x64-setup.exe`，按安装向导操作。 |
-| [MSI 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.1/source-codes-trim_1.2.1_x64_windows_10_msi.zip) | 运行 `.msi` 文件，使用 Windows Installer 安装。 |
+| [便携版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.2/source-codes-trim_1.2.2_x64_windows_10_portable.zip) | 解压到选定的目录，直接运行 `source-codes-trim.exe`。 |
+| [EXE 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.2/source-codes-trim_1.2.2_x64_windows_10_nsis.zip) | 运行 `source-codes-trim_1.2.2_x64-setup.exe`，按安装向导操作。 |
+| [MSI 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.2/source-codes-trim_1.2.2_x64_windows_10_msi.zip) | 运行 `.msi` 文件，使用 Windows Installer 安装。 |
 
-三个包内的程序均使用项目自签名证书并附有 Sectigo 时间戳。Windows 可能显示“未知发布者”。如需核对下载文件，可在下载目录运行 `Get-FileHash .\文件名.zip -Algorithm SHA256`，将文件名换成实际下载的名称，与发行页上同名 ZIP 的 SHA-256 比较。[v1.2.1 发行说明与校验值](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.1)
+三个包内的程序均使用项目自签名证书并附有 Sectigo 时间戳。Windows 可能显示“未知发布者”。如需核对下载文件，可在下载目录运行 `Get-FileHash .\文件名.zip -Algorithm SHA256`，将文件名换成实际下载的名称，与发行页上同名 ZIP 的 SHA-256 比较。[v1.2.2 发行说明与校验值](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.2)
 
 ## 第一次整理源码
+
+主窗口打开时为 **1024 × 780 逻辑像素**，这也是可调整到的最小尺寸。需要更多空间查看文件树和源码时，可以拖动窗口边缘放大，或点击标题栏的最大化按钮。
 
 1. 点击 **选择目录**，或在 **路径** 框输入项目根目录的绝对路径。
 2. 填写 **包含** 和 **排除**，然后点 **获取文件**。两栏都留空会列出所有可扫描文件。勾选 **去除空文件夹** 可隐藏筛选后为空的目录。
@@ -107,4 +109,4 @@ node_modules/
 
 日后要检查版本，从标题栏的应用菜单选择 **检查更新**。发现新版后，点击 **前往下载** 可打开项目的 GitHub 发布页。
 
-此前版本的下载和变更记录见 [v1.2.0 文件行号和按行导出](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.0)、[v1.1.0 整理方案和全文导出](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.1.0) 与 [v1.0.0 拖拽排序](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.0.0)。
+此前版本的下载和变更记录见 [v1.2.1 跳过明细](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.1)、[v1.2.0 文件行号和按行导出](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.0)、[v1.1.0 整理方案和全文导出](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.1.0) 与 [v1.0.0 拖拽排序](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.0.0)。
