@@ -4,15 +4,15 @@
 
 ## 下载与安装
 
-v1.1.0 提供以下 Windows x64 下载包。先解压 ZIP，再运行其中的程序。
+v1.2.0 提供以下 Windows x64 下载包。先解压 ZIP，再运行其中的程序。
 
 | 下载包 | 用法 |
 | --- | --- |
-| [便携版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.1.0/source-codes-trim_1.1.0_x64_windows_10_portable.zip) | 解压到选定的目录，直接运行 `source-codes-trim.exe`。 |
-| [EXE 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.1.0/source-codes-trim_1.1.0_x64_windows_10_nsis.zip) | 运行 `source-codes-trim_1.1.0_x64-setup.exe`，按安装向导操作。 |
-| [MSI 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.1.0/source-codes-trim_1.1.0_x64_windows_10_msi.zip) | 运行 `.msi` 文件，使用 Windows Installer 安装。 |
+| [便携版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.0/source-codes-trim_1.2.0_x64_windows_10_portable.zip) | 解压到选定的目录，直接运行 `source-codes-trim.exe`。 |
+| [EXE 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.0/source-codes-trim_1.2.0_x64_windows_10_nsis.zip) | 运行 `source-codes-trim_1.2.0_x64-setup.exe`，按安装向导操作。 |
+| [MSI 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.0/source-codes-trim_1.2.0_x64_windows_10_msi.zip) | 运行 `.msi` 文件，使用 Windows Installer 安装。 |
 
-三个包内的程序均使用项目自签名证书并附有 Sectigo 时间戳。Windows 可能显示“未知发布者”。如需核对下载文件，可在下载目录运行 `Get-FileHash .\文件名.zip -Algorithm SHA256`，将文件名换成实际下载的名称，与发行页上同名 ZIP 的 SHA-256 比较。[v1.1.0 发行说明与校验值](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.1.0)
+三个包内的程序均使用项目自签名证书并附有 Sectigo 时间戳。Windows 可能显示“未知发布者”。如需核对下载文件，可在下载目录运行 `Get-FileHash .\文件名.zip -Algorithm SHA256`，将文件名换成实际下载的名称，与发行页上同名 ZIP 的 SHA-256 比较。[v1.2.0 发行说明与校验值](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.0)
 
 ## 第一次整理源码
 
@@ -73,6 +73,10 @@ node_modules/
 
 整理器识别 JavaScript、JSX、TypeScript、TSX、Rust、Python、C 和 C++。例如，字符串里的 `https://` 和 Python 的整除符 `//` 都会保留。其他格式的有效 UTF-8 文本，以及无法可靠解析的源码，会按原文拼接。
 
+**核对单个文件。** 整理完成后，在左侧文件树查看每个文件对全文贡献的行号范围。点击文件名可以查看该次整理时的内容，包括超出主预览的部分。较长的文件可分段浏览。行号从 1 开始，成功处理但没有新增输出行的文件显示“0 行”。读取失败的文件列入“整理跳过”。
+
+![文件树中 summary.ts 位于全文第 8001–8002 行，点击后可查看整理时的两行源码](https://raw.githubusercontent.com/wiki/Evanpatchouli/source-codes-trim/images/v1-2-file-range.png)
+
 | 完整结果的大小 | 右侧操作 |
 | --- | --- |
 | 不超过 256 KiB | 显示完整正文，可直接复制或用 **导出 TXT** 保存全文。空结果也可导出为空文件。 |
@@ -80,6 +84,20 @@ node_modules/
 
 行数始终按完整结果统计。如需保留大结果，请在调整文件树、重新整理或清除结果前完成导出。
 
+**只保存部分行。** 点击 **按行导出**，选择导出方式并核对实际行数，再选择 TXT 的保存位置。**导出 TXT** 可直接保存全文。
+
+| 方式 | 示例 |
+| --- | --- |
+| 全文 | 完整保存，也可用来保存零字节结果。 |
+| 指定起止行 | 第 3 行至第 6 行包含首尾两行，共导出 4 行。行号必须在全文范围内。 |
+| 首尾各取若干行 | 全文 10 行时，取开头 3 行和结尾 2 行，会导出第 1–3、9–10 行。改为开头 7 行、结尾 5 行时，重叠部分只写一次，共 10 行。只需开头或结尾时，另一侧可填 0。 |
+
+导出的行按原顺序排列，保留原有的换行符。即使所选行位于 256 KiB 的预览之外，仍会从完整整理结果中提取。
+
+![全文 10 行，选择开头 7 行和结尾 5 行，导出窗口预告去重后共 10 行](https://raw.githubusercontent.com/wiki/Evanpatchouli/source-codes-trim/images/v1-2-export.png)
+
 若文件数少于预期，展开 **扫描跳过** 或 **整理跳过** 查看路径和原因。前者列出扫描中遇到的链接、特殊文件或无法读取的条目，后者列出读取失败、编码不是有效 UTF-8 或含有空字节的文件。
 
 日后要检查版本，从标题栏的应用菜单选择 **检查更新**。发现新版后，点击 **前往下载** 可打开项目的 GitHub 发布页。
+
+此前版本的下载和变更记录见 [v1.1.0 整理方案和全文导出](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.1.0) 与 [v1.0.0 拖拽排序](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.0.0)。
