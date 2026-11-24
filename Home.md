@@ -4,15 +4,15 @@
 
 ## 下载与安装
 
-v1.2.0 提供以下 Windows x64 下载包。先解压 ZIP，再运行其中的程序。
+v1.2.1 提供以下 Windows x64 下载包。先解压 ZIP，再运行其中的程序。
 
 | 下载包 | 用法 |
 | --- | --- |
-| [便携版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.0/source-codes-trim_1.2.0_x64_windows_10_portable.zip) | 解压到选定的目录，直接运行 `source-codes-trim.exe`。 |
-| [EXE 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.0/source-codes-trim_1.2.0_x64_windows_10_nsis.zip) | 运行 `source-codes-trim_1.2.0_x64-setup.exe`，按安装向导操作。 |
-| [MSI 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.0/source-codes-trim_1.2.0_x64_windows_10_msi.zip) | 运行 `.msi` 文件，使用 Windows Installer 安装。 |
+| [便携版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.1/source-codes-trim_1.2.1_x64_windows_10_portable.zip) | 解压到选定的目录，直接运行 `source-codes-trim.exe`。 |
+| [EXE 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.1/source-codes-trim_1.2.1_x64_windows_10_nsis.zip) | 运行 `source-codes-trim_1.2.1_x64-setup.exe`，按安装向导操作。 |
+| [MSI 安装版 ZIP](https://github.com/Evanpatchouli/source-codes-trim/releases/download/v1.2.1/source-codes-trim_1.2.1_x64_windows_10_msi.zip) | 运行 `.msi` 文件，使用 Windows Installer 安装。 |
 
-三个包内的程序均使用项目自签名证书并附有 Sectigo 时间戳。Windows 可能显示“未知发布者”。如需核对下载文件，可在下载目录运行 `Get-FileHash .\文件名.zip -Algorithm SHA256`，将文件名换成实际下载的名称，与发行页上同名 ZIP 的 SHA-256 比较。[v1.2.0 发行说明与校验值](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.0)
+三个包内的程序均使用项目自签名证书并附有 Sectigo 时间戳。Windows 可能显示“未知发布者”。如需核对下载文件，可在下载目录运行 `Get-FileHash .\文件名.zip -Algorithm SHA256`，将文件名换成实际下载的名称，与发行页上同名 ZIP 的 SHA-256 比较。[v1.2.1 发行说明与校验值](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.1)
 
 ## 第一次整理源码
 
@@ -96,8 +96,15 @@ node_modules/
 
 ![全文 10 行，选择开头 7 行和结尾 5 行，导出窗口预告去重后共 10 行](https://raw.githubusercontent.com/wiki/Evanpatchouli/source-codes-trim/images/v1-2-export.png)
 
-若文件数少于预期，展开 **扫描跳过** 或 **整理跳过** 查看路径和原因。前者列出扫描中遇到的链接、特殊文件或无法读取的条目，后者列出读取失败、编码不是有效 UTF-8 或含有空字节的文件。
+## 核对跳过的文件
+
+有跳过项时，界面会显示 **扫描跳过 N 项** 或 **整理跳过 N 项**。点击标题行任意位置即可展开明细，再点一次可收起。使用键盘时，按 `Tab` 聚焦标题，再按 `Enter` 或空格键展开或收起。
+
+![展开跳过明细后，扫描面板列出目录链接，整理面板列出编码无效的文件](https://raw.githubusercontent.com/wiki/Evanpatchouli/source-codes-trim/images/v1-2-1-skipped.png)
+
+- **扫描跳过** 记录获取文件时遇到的链接、特殊文件或无法读取的条目。对照明细中的完整路径，逐项核对是否漏掉了需要纳入的源码。若原因是目录不可读，恢复访问后重新点击 **获取文件**。
+- **整理跳过** 记录已进入文件树、但整理时读取失败、编码不是有效 UTF-8 或含有空字节的文件。按明细中的路径找到原文件并核实原因，修正后再次点击 **整理源码**，检查该项是否仍在列表中。
 
 日后要检查版本，从标题栏的应用菜单选择 **检查更新**。发现新版后，点击 **前往下载** 可打开项目的 GitHub 发布页。
 
-此前版本的下载和变更记录见 [v1.1.0 整理方案和全文导出](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.1.0) 与 [v1.0.0 拖拽排序](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.0.0)。
+此前版本的下载和变更记录见 [v1.2.0 文件行号和按行导出](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.2.0)、[v1.1.0 整理方案和全文导出](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.1.0) 与 [v1.0.0 拖拽排序](https://github.com/Evanpatchouli/source-codes-trim/releases/tag/v1.0.0)。
